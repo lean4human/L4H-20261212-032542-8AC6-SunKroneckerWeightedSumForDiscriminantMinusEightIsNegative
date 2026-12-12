@@ -24,6 +24,30 @@
           "value": "这一断言考察素因子个数的奇偶性与二次特征共同加权的部分和，在从一开始的每个实截点是否都严格为负。"
         }
       },
+      "review": {
+        "boundary_cases": "At cutoff one the sum includes only index one. A cutoff between successive integers has the same terms as its lower integer.",
+        "correspondence": {
+          "conclusion": "The integer sum is asserted to be strictly below zero at every admissible real cutoff.",
+          "correspondence": "A natural floor and a unit shift enumerate the original indices. The factor count and residue evaluation produce the same integer summand at each one.",
+          "definitions": "The signed term uses the total prime factor count with multiplicity and the Kronecker symbol of numerator minus eight.",
+          "hypotheses": "The cutoff is real and at least one, with positive integer summation indices bounded by the cutoff.",
+          "reviewer": "site-review-jVwtLKJOnR-I7QOkMLyKs9cfxx4YrDTC4C4z1-wiEBc",
+          "scope": "The target covers the expressly enumerated discriminant minus eight assertion of Sun’s Conjecture One dot Three.",
+          "source_statement": "Page nine of the thirteenth arXiv version expressly asks for strict negativity of the discriminant minus eight sum at every cutoff of at least one."
+        },
+        "dependencies": "Mathlib supplies the natural floor, arithmetic factor count, finite integer sum and integer order. The residue table expresses the supplementary laws for the specified character.",
+        "domains": "Cutoffs are real, indices and prime factor counts are natural numbers, and signed summands are integers.",
+        "evidence": {
+          "audit_sha256": "45b262c8af87386f6081d2f33f5443210388b9db2f1711bc479542f8845d1887",
+          "owner_pull_request": 1,
+          "proposal_sha256": "74f360898e9e65a37d963e9eb9b5baceaf2eb0d3eb560ebf1ba19582d82348ff"
+        },
+        "nonvacuity": "The real cutoff one satisfies the lower bound and gives a singleton sum with a well-defined sign and character.",
+        "preparer": "site-publication-7be136da8b5cb113129dd2e790ae44d0b93e8503",
+        "reviewer": "site-review-jVwtLKJOnR-I7QOkMLyKs9cfxx4YrDTC4C4z1-wiEBc",
+        "source_sha256": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b",
+        "target_digest": "4e3cb6d6ad3fe5cf28d94c115560ad4e6de386dae504330dd1583e5cfc8b0a7d"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "7be136da8b5cb113129dd2e790ae44d0b93e8503",
         "sha256": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e3cb6d6ad3fe5cf28d94c115560ad4e6de386dae504330dd1583e5cfc8b0a7d"
     }
   }
