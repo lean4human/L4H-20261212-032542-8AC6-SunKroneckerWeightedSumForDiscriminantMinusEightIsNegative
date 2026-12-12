@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The cutoff satisfies $x\\in\\mathbb{R}$ and $x\\ge 1$.",
+      "id": "real-cutoffs",
+      "lean_fragment": "  ∀ x : ℝ, 1 ≤ x →\n    (Finset.range ⌊x⌋₊).sum (fun k =>\n      let n := k + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$",
+      "id": "prime-factor-count",
+      "lean_fragment": "      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chi) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff satisfies $x\\in\\mathbb{R}$ and $x\\ge 1$. For positive integers the character is given by\n$$\n\\left(\\frac{-8}{n}\\right)=\\begin{cases}1 & n\\equiv 1,3\\pmod{8},\\\\-1 & n\\equiv 5,7\\pmod{8},\\\\0 & 2\\mid n.\\end{cases}\n$$",
+      "id": "kronecker-character",
+      "lean_fragment": "      let n := k + 1\n      let residue := n % 8\n      let chi : ℤ :=\n        if residue = 1 ∨ residue = 3 then 1\n        else if residue = 5 ∨ residue = 7 then -1\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_{-8}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{-8}{n}\\right).\n$$",
+      "id": "weighted-sum",
+      "lean_fragment": "    (Finset.range ⌊x⌋₊).sum (fun k =>\n      let n := k + 1\n      let residue := n % 8\n      let chi : ℤ :=\n        if residue = 1 ∨ residue = 3 then 1\n        else if residue = 5 ∨ residue = 7 then -1\n        else 0\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chi) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun conjectured that $S_{-8}(x)<0$ for every real $x\\ge 1$. Is this true?",
+      "id": "strict-negativity",
+      "lean_fragment": "      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chi) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7be136da8b5cb113129dd2e790ae44d0b93e8503",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the positive summation range, the prime factor count with multiplicity and the character values explicit for the minus eight assertion.",
+      "credit": "Zhi-Wei Sun proposed this assertion in On a pair of zeta functions. The cited thirteenth arXiv version introduces the conjecture as based on computation.",
+      "motivation": "Sun asked whether the signed sum weighted by the Kronecker character of discriminant minus eight is strictly negative at every real cutoff from one onward.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$, and let $\\left(\\frac{-8}{n}\\right)$ denote the Kronecker symbol. Define\n$$\nS_{-8}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{-8}{n}\\right).\n$$\nSun conjectured that $S_{-8}(x)<0$ for every real $x\\ge 1$. Is this true?",
+      "title": "Sun’s conjecture on strict negativity of the Kronecker-weighted sum for discriminant minus eight"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确编码了负八项的正整数求和范围、按重数计算的素因子个数和克罗内克符号的分段取值。",
+      "credit": "这项猜想由孙智伟在《一对泽塔函数》中提出。所引的预印本第十三版说明该猜想基于计算。",
+      "motivation": "孙智伟考察判别式负八的克罗内克符号加权和，询问从一开始的每个实数截点是否都给出严格负值。",
+      "statement": "对正整数 $n$，记 $\\Omega(n)$ 为按重数计算的素因子个数，其中 $\\Omega(1)=0$。记 $\\left(\\frac{-8}{n}\\right)$ 为克罗内克符号，并定义\n$$\nS_{-8}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-1)^{n-\\Omega(n)}\\left(\\frac{-8}{n}\\right).\n$$\n孙智伟猜想，对每个实数 $x\\ge 1$ 均有 $S_{-8}(x)<0$。这一断言是否成立？",
+      "title": "孙智伟关于判别式负八的克罗内克加权和严格为负的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-032542-8AC6-SunKroneckerWeightedSumForDiscriminantMinusEightIsNegative",
+  "review_scope": {
+    "boundary_cases": "At cutoff one the sum includes only index one. A cutoff between successive integers has the same terms as its lower integer.",
+    "correspondence": {
+      "conclusion": "The integer sum is asserted to be strictly below zero at every admissible real cutoff.",
+      "correspondence": "A natural floor and a unit shift enumerate the original indices. The factor count and residue evaluation produce the same integer summand at each one.",
+      "definitions": "The signed term uses the total prime factor count with multiplicity and the Kronecker symbol of numerator minus eight.",
+      "hypotheses": "The cutoff is real and at least one, with positive integer summation indices bounded by the cutoff.",
+      "reviewer": "site-review-jVwtLKJOnR-I7QOkMLyKs9cfxx4YrDTC4C4z1-wiEBc",
+      "scope": "The target covers the expressly enumerated discriminant minus eight assertion of Sun’s Conjecture One dot Three.",
+      "source_statement": "Page nine of the thirteenth arXiv version expressly asks for strict negativity of the discriminant minus eight sum at every cutoff of at least one."
+    },
+    "dependencies": "Mathlib supplies the natural floor, arithmetic factor count, finite integer sum and integer order. The residue table expresses the supplementary laws for the specified character.",
+    "domains": "Cutoffs are real, indices and prime factor counts are natural numbers, and signed summands are integers.",
+    "nonvacuity": "The real cutoff one satisfies the lower bound and gives a singleton sum with a well-defined sign and character.",
+    "preparer": "site-publication-7be136da8b5cb113129dd2e790ae44d0b93e8503",
+    "reviewer": "site-review-jVwtLKJOnR-I7QOkMLyKs9cfxx4YrDTC4C4z1-wiEBc",
+    "source_sha256": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b",
+    "target_digest": "4e3cb6d6ad3fe5cf28d94c115560ad4e6de386dae504330dd1583e5cfc8b0a7d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine, Conjecture One dot Three, the assertion for discriminant minus eight.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the conjecture based on computation in the cited version.",
+    "revision": "7be136da8b5cb113129dd2e790ae44d0b93e8503",
+    "sha256": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b"
+  },
+  "source_digest": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b",
+  "sources": {
+    "README.md": {
+      "sha256": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 1 ≤ x →\n    (Finset.range ⌊x⌋₊).sum (fun k =>\n      let n := k + 1\n      let residue := n % 8\n      let chi : ℤ :=\n        if residue = 1 ∨ residue = 3 then 1\n        else if residue = 5 ∨ residue = 7 then -1\n        else 0\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chi) < 0\n",
+    "state": "preparing",
+    "target_digest": "4e3cb6d6ad3fe5cf28d94c115560ad4e6de386dae504330dd1583e5cfc8b0a7d"
+  },
+  "target_id": "proposition"
+}

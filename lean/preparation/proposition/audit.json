@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A cutoff of one includes index one. A nonintegral cutoff includes precisely the indices at most its floor.",
+      "clause": "real-cutoffs",
+      "conclusion": "At each admissible cutoff the resulting integer sum is required to be strictly less than zero.",
+      "definitions": "The cutoff is a real number and its natural floor supplies the number of positive integers included.",
+      "dependencies": "Mathlib supplies the real order and the natural floor on nonnegative cutoffs.",
+      "hypotheses": "The implication has one premise, that the real cutoff is at least one.",
+      "nonvacuity": "The real number one satisfies the premise and gives a nonempty index range.",
+      "quantifiers": "The paper says for all cutoffs at least one. Lean quantifies over every real cutoff with that inclusive lower bound.",
+      "scope_and_credit": "The universally quantified cutoff is shared by the first three assertions of Sun’s Conjecture One dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one has zero prime factors, so the exponent is one and its unweighted sign is minus one.",
+      "clause": "prime-factor-count",
+      "conclusion": "The difference between the index and that count is the exponent of the integer base minus one.",
+      "definitions": "Mathlib cardFactors counts prime factors with multiplicity. For a positive index with m factors, the product is at least two to the power m, so the count is at most the index and natural subtraction gives the intended exponent.",
+      "dependencies": "The definition uses Mathlib’s arithmetic function for the total number of prime factors and ordinary integer powers.",
+      "hypotheses": "The shift from the range index to its successor ensures the prime factor count is used only on positive integers.",
+      "nonvacuity": "The allowed cutoff one already exercises the prime factor count at the first summand.",
+      "quantifiers": "For every positive index selected at any admissible cutoff, the same prime factor count is applied.",
+      "scope_and_credit": "The multiplicity convention is Sun’s uppercase Omega from page one and is used in the definition on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator one lies in residue class one and gives one. All four even residue classes reach the zero branch.",
+      "clause": "kronecker-character",
+      "conclusion": "The integer value of this character multiplies the sign in each summand of the frozen sum.",
+      "definitions": "For odd denominators the supplementary laws for minus one and two give positive one at residues one and three and negative one at five and seven. The factor at two makes every even denominator yield zero.",
+      "dependencies": "The supplementary laws identify the paper’s Kronecker symbol with the residue function in the Lean text.",
+      "hypotheses": "The shift supplies a positive denominator and reduction modulo eight covers all of its residue classes.",
+      "nonvacuity": "Cutoffs can reach both odd sign branches and the zero branch, with denominators one, five and two respectively.",
+      "quantifiers": "The character is evaluated for every positive index, with the numerator fixed to minus eight.",
+      "scope_and_credit": "The paper attributes the conjecture to Sun and uses the standard Kronecker symbol. The table expands that symbol for his minus eight assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper index is included when the real cutoff is an integer. Between consecutive integers the index set stays constant.",
+      "clause": "weighted-sum",
+      "conclusion": "Each integer term is the power of minus one times the character value, and their sum is exactly the paper’s minus eight sum.",
+      "definitions": "Shifting the elements of the range of the natural floor up by one gives precisely the paper’s positive indices.",
+      "dependencies": "Finset range and sum provide finite reindexing and summation in Mathlib.",
+      "hypotheses": "A real cutoff of at least one ensures the natural floor is the usual nonnegative floor and the range contains zero.",
+      "nonvacuity": "At cutoff one the range is a singleton and the integer sum is the term at denominator one.",
+      "quantifiers": "The finite range is evaluated at each admissible real cutoff and reindexes every positive integer at most that cutoff exactly once.",
+      "scope_and_credit": "The finite sum specializes Sun’s displayed definition on page nine to the explicitly listed discriminant minus eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality to zero at an admissible cutoff falls outside strict negativity, as required by the conjecture.",
+      "clause": "strict-negativity",
+      "conclusion": "The Lean comparison with zero is strict and points in the same direction as the paper’s minus eight inequality.",
+      "definitions": "The integer expression on the left is the signed Kronecker weighted sum defined by the previous clauses.",
+      "dependencies": "The comparison uses the integer order and the Mathlib definitions of the finite sum and factor count.",
+      "hypotheses": "The only premise of the universal inequality is the real cutoff being at least one.",
+      "nonvacuity": "The hypothesis holds at the endpoint one and the sum there is a well-defined integer.",
+      "quantifiers": "The strict inequality is asserted at every real cutoff that satisfies the lower bound.",
+      "scope_and_credit": "This is the third assertion of the first group in Sun’s Conjecture One dot Three. The other discriminants have their own assertions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "74f360898e9e65a37d963e9eb9b5baceaf2eb0d3eb560ebf1ba19582d82348ff",
+  "repository": "lean4human/L4H-20261212-032542-8AC6-SunKroneckerWeightedSumForDiscriminantMinusEightIsNegative",
+  "reviewer_operation": "site-review-jVwtLKJOnR-I7QOkMLyKs9cfxx4YrDTC4C4z1-wiEBc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The minus eight assertion is explicitly listed in Sun’s Conjecture One dot Three on page nine, with the common lower bound in its following line. The sum definition on that page and the multiplicity convention on page one account for every part of the frozen statement. The other listed discriminants have their own inequalities. The original conjecture credit belongs to Zhi-Wei Sun.",
+  "source_digest": "cf28dd0eb04fb28cee79d6bb02b5194bec2904d4703cadf4e94fec20df8d139b",
+  "target_id": "proposition"
+}
